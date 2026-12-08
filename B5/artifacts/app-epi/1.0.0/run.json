@@ -33,6 +33,10 @@
         "target_device": "Jetson Orin Nano 8GB",
         "status": "validated_on_jetson_fp16",
         "latency_ms": 9.2,
+        "e2e_latency_mean_ms": 65.35,
+        "e2e_latency_p50_ms": 58.0,
+        "e2e_latency_p95_ms": 105.0,
+        "e2e_latency_max_ms": 231.0,
         "stage_breakdown_ms": {
             "decode": 7.1,
             "preprocess": 4.6,
@@ -40,7 +44,10 @@
             "publish": 1.2
         },
         "throughput_fps": 78.3,
-        "measurement_notes": "Medido em 04/12/2026 no log do I1 (VER3_epi_64s.mp4, 1920x1080, 600 frames em 7.66s sem pacing).",
+        "benchmark_published_fps": 54.84,
+        "benchmark_steady_fps": 55.89,
+        "detections_150_frames": 452,
+        "measurement_notes": "Breakdown GPU medido em 04/12/2026 (600 frames em 7.66s sem pacing); benchmark E2E padronizado via Kafka em 08/12/2026 (150/150 frames, 0 lacunas).",
         "gpu_memory_mb": null
     }
 }
