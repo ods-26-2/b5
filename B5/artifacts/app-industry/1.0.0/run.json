@@ -1,0 +1,43 @@
+{
+    "run_id": "run-app-industry-v1.0.0",
+    "executed_at": "2026-11-05T19:19:51.896Z",
+    "script": "train_pipeline.py",
+    "dataset_id": "dataset-app-industry",
+    "dataset_version": "1.0.0",
+    "dataset_hash_sha256": "56aefa756b539ef204ac84f01e7d4e9c93ec2a66dcd48626b77706dd78651e8f",
+    "artifact_id": "app-industry",
+    "artifact_version": "1.0.0",
+    "artifact_hash_sha256": "d384a4bc4ebb5d76fe04c6b65d6ea576ad679e01f4b5ba53512757d8a4618c04",
+    "hyperparameters": {
+        "base_weights": "yolov8s.pt",
+        "batch_size": 16,
+        "imgsz": 640,
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "cos_lr": true,
+        "amp": true,
+        "epochs_configured": 50,
+        "patience": 15,
+        "fliplr": 0.5,
+        "mixup": 0.0,
+        "scale": 0.5,
+        "flipud": 0.2,
+        "degrees": 10.0,
+        "mosaic": 1.0,
+        "close_mosaic": 10
+    },
+    "metrics": {
+        "evaluation_split": "test",
+        "mAP50": 0.995,
+        "mAP50_95": 0.9235,
+        "precision": 0.9986,
+        "recall": 1.0
+    },
+    "hardware_benchmark_p2": {
+        "target_device": "Jetson Orin Nano 8GB",
+        "status": "pending_p2_compilation",
+        "latency_ms": null,
+        "gpu_memory_mb": null
+    }
+}

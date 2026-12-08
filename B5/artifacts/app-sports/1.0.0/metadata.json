@@ -1,0 +1,24 @@
+{
+    "artifact_id": "app-sports",
+    "artifact_version": "1.0.0",
+    "classes": [
+        "ball"
+    ],
+    "input_shape": [
+        1,
+        3,
+        640,
+        640
+    ],
+    "precision": "FP32",
+    "metrics": {
+        "evaluation_split": "test",
+        "mAP50": 0.9311,
+        "mAP50_95": 0.5501,
+        "precision": 0.988,
+        "recall": 0.9074
+    },
+    "dataset_version": "1.0.0",
+    "onnx_file": "app-sports.onnx",
+    "hash_sha256": "5c70692057453bf46203470112f2e2cb01fb240da611e938c716a1db45c3e718"
+}

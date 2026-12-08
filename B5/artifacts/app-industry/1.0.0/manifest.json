@@ -1,0 +1,34 @@
+{
+    "dataset_id": "dataset-app-industry",
+    "dataset_version": "1.0.0",
+    "created_at": "2026-11-05T19:19:51.896Z",
+    "owner": "MOD-1",
+    "origin": "Dataset Esteira Industrial - Detecção de Peças (VER-1)",
+    "labeling_criteria": {
+        "tool": "CVAT / Label Studio",
+        "classes": [
+            "peca"
+        ],
+        "rules": [
+            "Classes oficiais mapeadas: peca.",
+            "Caixas delimitadoras (bboxes) ajustadas aos limites visíveis de cada objeto.",
+            "Ignorar oclusões severas (>80%) ou instâncias ilegíveis (<10x10 pixels)."
+        ]
+    },
+    "total_images": 372,
+    "class_distribution": {
+        "train": {
+            "peca": 261
+        },
+        "val": {
+            "peca": 74
+        },
+        "test": {
+            "peca": 37
+        },
+        "total": {
+            "peca": 372
+        }
+    },
+    "hash_sha256": "56aefa756b539ef204ac84f01e7d4e9c93ec2a66dcd48626b77706dd78651e8f"
+}

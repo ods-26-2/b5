@@ -1,0 +1,31 @@
+{
+    "run_id": "run-app-industry-v1.1.0",
+    "executed_at": "2026-12-03T19:15:20.369Z",
+    "script": "package_app_industry_110.py",
+    "dataset_id": "dataset-app-industry",
+    "dataset_version": "1.1.0",
+    "artifact_id": "app-industry",
+    "artifact_version": "1.1.0",
+    "artifact_hash_sha256": "822cfc0d4c2fbb41253dfa1666d3a8259ce018b8dab2e5237c37131a1b622233",
+    "export": {
+        "format": "onnx",
+        "opset": 12,
+        "imgsz": 640,
+        "dynamic": false,
+        "simplify": false,
+        "graph_projection": "Slice[0:4] + ReduceMax(Slice[4:6], axis=1) -> Concat[1,5,8400]"
+    },
+    "metrics": {
+        "evaluation_split": "Esteira_Industria.mp4",
+        "frames_with_detection_ge_050": "240/240",
+        "detections_ge_050": 486,
+        "avg_detections_per_frame": 2.02,
+        "note": "Projeção de 2 classes (Regular_Box, Large_Box) para classe única peca via ReduceMax."
+    },
+    "hardware_benchmark_p2": {
+        "target_device": "Jetson Orin Nano 8GB",
+        "status": "pending_p2_compilation",
+        "latency_ms": null,
+        "gpu_memory_mb": null
+    }
+}

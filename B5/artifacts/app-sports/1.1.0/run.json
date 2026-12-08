@@ -1,0 +1,43 @@
+{
+    "run_id": "run-app-sports-v1.1.0",
+    "executed_at": "2026-11-05T20:44:03.702Z",
+    "script": "train_pipeline.py",
+    "dataset_id": "dataset-app-sports",
+    "dataset_version": "1.0.0",
+    "dataset_hash_sha256": "137024d8cd12fed18eae28d8121a63521e1b99b37b8130497343eba689d2cbf5",
+    "artifact_id": "app-sports",
+    "artifact_version": "1.1.0",
+    "artifact_hash_sha256": "e20fa431ae99e1a8684317e135e726e7e484fb845443b35579e8225bfbd8ed9e",
+    "hyperparameters": {
+        "base_weights": "B5/test_instances/volei/yolo_volleyball_ball.pt",
+        "batch_size": 16,
+        "imgsz": 640,
+        "optimizer": "AdamW",
+        "lr0": 0.0005,
+        "lrf": 0.01,
+        "cos_lr": true,
+        "amp": true,
+        "epochs_configured": 60,
+        "patience": 20,
+        "fliplr": 0.5,
+        "mixup": 0.0,
+        "scale": 0.15,
+        "flipud": 0.0,
+        "degrees": 0.0,
+        "mosaic": 1.0,
+        "close_mosaic": 20
+    },
+    "metrics": {
+        "evaluation_split": "test",
+        "mAP50": 0.975,
+        "mAP50_95": 0.6068,
+        "precision": 1.0,
+        "recall": 0.9587
+    },
+    "hardware_benchmark_p2": {
+        "target_device": "Jetson Orin Nano 8GB",
+        "status": "pending_p2_compilation",
+        "latency_ms": null,
+        "gpu_memory_mb": null
+    }
+}

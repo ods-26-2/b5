@@ -1,0 +1,17 @@
+{
+    "message_type": "event",
+    "message_id": "bb30e897-fba0-4288-9dc4-b4da879243a7",
+    "schema": "ods.artifact.published",
+    "schema_version": "1.0",
+    "producer": "B5",
+    "published_at": "2026-11-05T19:19:51.896Z",
+    "payload": {
+        "artifact_id": "app-industry",
+        "artifact_version": "1.0.0",
+        "kind": "MODEL",
+        "owner": "MOD-1",
+        "uri": "B5/artifacts/app-industry/1.0.0/app-industry.onnx",
+        "hash_sha256": "d384a4bc4ebb5d76fe04c6b65d6ea576ad679e01f4b5ba53512757d8a4618c04",
+        "valid_from": "2026-11-05T19:19:51.896Z"
+    }
+}

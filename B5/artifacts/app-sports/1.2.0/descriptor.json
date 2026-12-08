@@ -1,0 +1,9 @@
+{
+    "artifact_id": "app-sports",
+    "artifact_version": "1.2.0",
+    "kind": "MODEL",
+    "owner": "MOD-1",
+    "uri": "B5/artifacts/app-sports/1.2.0/app-sports.onnx",
+    "hash_sha256": "9173dfa72beecf9a66bc50c5a49355abe7635bdd5f3985ff0ec6bc9b069bfc9e",
+    "valid_from": "2026-11-06T01:40:00.553Z"
+}

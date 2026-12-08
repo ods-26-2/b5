@@ -1,0 +1,17 @@
+{
+    "message_type": "event",
+    "message_id": "dc24d2cd-5cec-4ffb-908e-667366920870",
+    "schema": "ods.artifact.published",
+    "schema_version": "1.0",
+    "producer": "B5",
+    "published_at": "2026-11-05T19:12:35.136Z",
+    "payload": {
+        "artifact_id": "app-sports",
+        "artifact_version": "1.0.0",
+        "kind": "MODEL",
+        "owner": "MOD-1",
+        "uri": "B5/artifacts/app-sports/1.0.0/app-sports.onnx",
+        "hash_sha256": "5c70692057453bf46203470112f2e2cb01fb240da611e938c716a1db45c3e718",
+        "valid_from": "2026-11-05T19:12:35.136Z"
+    }
+}

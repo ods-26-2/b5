@@ -1,0 +1,67 @@
+{
+    "artifact_id": "app-sports",
+    "artifact_version": "1.1.0",
+    "dataset_version": "1.0.0",
+    "evaluation_split": "test",
+    "disjoint_from_train": true,
+    "hardware_evaluated": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "generated_at": "2026-11-06T00:41:27Z",
+    "results": {
+        "FP32": {
+            "mAP50": 0.975,
+            "mAP50_95": 0.6068,
+            "precision": 1.0,
+            "recall": 0.9587,
+            "performance": {
+                "device_measured": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+                "model_size_mb": 36.17,
+                "preprocess_ms": 0.47,
+                "inference_batch_ms": 8.01,
+                "postprocess_ms": 0.37,
+                "single_frame_latency_mean_ms": 13.36,
+                "single_frame_latency_p95_ms": 13.91,
+                "throughput_fps": 74.8,
+                "vram_peak_mb": 122.87
+            }
+        },
+        "FP16": {
+            "mAP50": 0.9748,
+            "mAP50_95": 0.5823,
+            "precision": 1.0,
+            "recall": 0.9585,
+            "performance": {
+                "device_measured": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+                "model_size_mb": 18.09,
+                "preprocess_ms": 0.47,
+                "inference_batch_ms": 6.59,
+                "postprocess_ms": 0.47,
+                "single_frame_latency_mean_ms": 8.22,
+                "single_frame_latency_p95_ms": 8.41,
+                "throughput_fps": 121.6,
+                "vram_peak_mb": 113.23
+            },
+            "delta_mAP50_vs_fp32": -0.0002,
+            "speedup_vs_fp32": "1.63x"
+        },
+        "INT8": {
+            "mAP50": 0.9751,
+            "mAP50_95": 0.6098,
+            "precision": 0.9768,
+            "recall": 0.963,
+            "performance": {
+                "device_measured": "CPU",
+                "model_size_mb": 9.41,
+                "preprocess_ms": 18.37,
+                "inference_batch_ms": 148.28,
+                "postprocess_ms": 6.31,
+                "single_frame_latency_mean_ms": 138.86,
+                "single_frame_latency_p95_ms": 166.21,
+                "throughput_fps": 7.2,
+                "vram_peak_mb": 0.0
+            },
+            "delta_mAP50_vs_fp32": 0.0001,
+            "speedup_vs_fp32": "0.1x"
+        }
+    },
+    "sis1_recommendation": "Compilar engine TensorRT em FP16 na Jetson Orin Nano (P2): reduz o footprint dos pesos pela metade (36.17 MB -> 18.09 MB), atinge 121.6 FPS (latência média de 8.22 ms/quadro, speedup de 1.63x sobre FP32) e mantém variação de mAP@0.5 desprezível (-0.0002)."
+}

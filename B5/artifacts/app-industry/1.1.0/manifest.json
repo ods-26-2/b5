@@ -1,0 +1,19 @@
+{
+    "dataset_id": "dataset-app-industry",
+    "dataset_version": "1.1.0",
+    "created_at": "2026-12-03T19:15:20.369Z",
+    "owner": "MOD-1",
+    "origin": "Box-Detection-in-Warehouse (YOLOv8 pretrained on conveyor/warehouse cardboard boxes) mapeado para classe única 'peca' (VER-1)",
+    "source_repository": "https://github.com/abhijeetgupta23/Box-Detection-in-Warehouse-using-Vision-Based-ML-Engineering",
+    "labeling_criteria": {
+        "classes": [
+            "peca"
+        ],
+        "original_model_classes": [
+            "Regular_Box",
+            "Large_Box"
+        ],
+        "mapping": "max(Regular_Box, Large_Box) -> peca"
+    },
+    "validation_video": "B5/test_instances/volei/Esteira_Industria.mp4"
+}

@@ -35,6 +35,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--patience", type=int, default=15, help="Épocas sem melhoria para early stopping")
     parser.add_argument("--imgsz", type=int, default=640, help="Resolução de entrada")
     parser.add_argument("--batch", type=int, default=8, help="Batch size (8 é ideal para 6GB VRAM)")
+    parser.add_argument("--lr0", type=float, default=0.001, help="Taxa de aprendizado inicial")
+    parser.add_argument("--scale", type=float, default=0.5, help="Ganho de escala de data augmentation (use 0.2 para objetos pequenos como bola)")
+    parser.add_argument("--fliplr", type=float, default=0.0, help="Probabilidade de espelhamento horizontal (0.0 para placas, 0.5 para bola/peças)")
+    parser.add_argument("--flipud", type=float, default=0.0, help="Probabilidade de espelhamento vertical")
+    parser.add_argument("--degrees", type=float, default=5.0, help="Rotação máxima em graus")
+    parser.add_argument("--mosaic", type=float, default=1.0, help="Probabilidade de augmentation Mosaic")
+    parser.add_argument("--close-mosaic", type=int, default=10, help="Épocas finais com Mosaic desativado")
+    parser.add_argument("--freeze", type=int, default=None, help="Número de camadas iniciais a congelar durante fine-tuning (ex: 10 para preservar backbone)")
     parser.add_argument("--origin", type=str, default=None, help="Descrição da origem do dataset para o manifest.json")
     return parser.parse_args()
 
@@ -69,22 +77,23 @@ def main() -> None:
         amp=True,
         cache=False,          # Evita estourar disco com 20k imagens (.npy)
         optimizer="AdamW",
-        lr0=0.001,
+        lr0=args.lr0,
         lrf=0.01,
         cos_lr=True,
         warmup_epochs=3.0,
         weight_decay=0.0005,
-        mosaic=1.0,
-        close_mosaic=10,
+        mosaic=args.mosaic,
+        close_mosaic=args.close_mosaic,
         mixup=0.0,            # Desativado para não misturar cores Mercosul vs Cinza
-        degrees=5.0,
+        degrees=args.degrees,
         translate=0.1,
-        scale=0.5,
-        fliplr=0.0,           # Desativado para preservar orientação dos caracteres/layout
-        flipud=0.0,
+        scale=args.scale,
+        fliplr=args.fliplr,
+        flipud=args.flipud,
         hsv_h=0.005,          # Reduzido para preservar a faixa azul da Mercosul
         hsv_s=0.4,            # Reduzido para evitar desbotar azul para cinza
         hsv_v=0.4,
+        freeze=args.freeze,
         project=str(project_dir),
         name=run_name,
         exist_ok=True,
@@ -102,10 +111,17 @@ def main() -> None:
         "batch_size": args.batch,
         "imgsz": args.imgsz,
         "optimizer": "AdamW",
-        "lr0": 0.001,
+        "lr0": args.lr0,
         "lrf": 0.01,
         "cos_lr": True,
         "amp": True,
+        "scale": args.scale,
+        "fliplr": args.fliplr,
+        "flipud": args.flipud,
+        "degrees": args.degrees,
+        "mosaic": args.mosaic,
+        "close_mosaic": args.close_mosaic,
+        "freeze": args.freeze,
     }
 
     ds_id = args.dataset_id or f"dataset-{args.artifact_id}"
